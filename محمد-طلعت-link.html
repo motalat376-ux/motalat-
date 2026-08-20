@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محمد طلعت | Content Creator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --bg-card:#141310;
+    --gold:#e3a83b;
+    --gold-bright:#f4c866;
+    --gold-dim: rgba(227,168,59,0.35);
+    --ink:#f5f2ea;
+    --muted:#a8a396;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 15% 0%, rgba(227,168,59,0.08), transparent 40%),
+      radial-gradient(circle at 85% 100%, rgba(227,168,59,0.06), transparent 40%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Tajawal', sans-serif;
+    display:flex;
+    justify-content:center;
+    min-height:100vh;
+    padding:28px 16px 60px;
+  }
+  .card{
+    width:100%;
+    max-width:460px;
+    position:relative;
+    padding:32px 22px 26px;
+  }
+  /* signature corner-bracket frame, echoing the printed card */
+  .card::before, .card::after,
+  .frame-bl, .frame-br{
+    content:"";
+    position:absolute;
+    width:34px; height:34px;
+    border:2px solid var(--gold);
+  }
+  .card::before{ top:0; left:0; border-right:none; border-bottom:none; }
+  .card::after{ top:0; right:0; border-left:none; border-bottom:none; }
+  .frame-bl{ bottom:0; left:0; border-right:none; border-top:none; }
+  .frame-br{ bottom:0; right:0; border-left:none; border-top:none; }
+
+  .eyebrow{
+    font-family:'Poppins', sans-serif;
+    font-size:11px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--gold);
+    text-align:center;
+    margin-bottom:6px;
+  }
+  h1{
+    font-family:'Cairo', sans-serif;
+    font-weight:900;
+    font-size:40px;
+    text-align:center;
+    color:var(--ink);
+    line-height:1.15;
+  }
+  h1 span{ color:var(--gold); }
+  .role{
+    font-family:'Poppins', sans-serif;
+    text-align:center;
+    font-size:12px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-top:10px;
+  }
+  .role b{ color:var(--gold-bright); font-weight:600; }
+  .divider{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    margin:26px 0 18px;
+    font-family:'Poppins',sans-serif;
+    font-size:10px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--gold);
+  }
+  .divider::before, .divider::after{
+    content:""; height:1px; width:34px; background:var(--gold-dim);
+  }
+
+  .services{
+    display:grid; grid-template-columns:1fr 1fr; gap:10px;
+    margin-bottom:8px;
+  }
+  .svc{
+    border:1px solid var(--gold-dim);
+    border-radius:10px;
+    padding:14px 10px;
+    text-align:center;
+  }
+  .svc .icon{ font-size:20px; margin-bottom:6px; }
+  .svc .t{ font-family:'Cairo',sans-serif; font-weight:700; font-size:13.5px; color:var(--ink); }
+  .svc .d{ font-size:11px; color:var(--muted); margin-top:3px; line-height:1.5; }
+
+  .section-title{
+    font-family:'Cairo',sans-serif; font-weight:800; font-size:17px;
+    color:var(--gold-bright); text-align:center; margin:26px 0 12px;
+  }
+
+  .linklist{ display:flex; flex-direction:column; gap:10px; }
+  a.linkbtn{
+    display:flex; align-items:center; gap:12px;
+    background:var(--bg-card);
+    border:1px solid var(--gold-dim);
+    border-radius:12px;
+    padding:13px 16px;
+    text-decoration:none;
+    color:var(--ink);
+    font-family:'Cairo',sans-serif; font-weight:700; font-size:14.5px;
+    transition:border-color .15s, transform .1s;
+  }
+  a.linkbtn:active{ transform:scale(0.98); }
+  a.linkbtn:hover{ border-color:var(--gold); }
+  a.linkbtn .ic{
+    width:34px; height:34px; min-width:34px;
+    border-radius:50%;
+    background:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+  }
+  a.linkbtn .ic svg{ width:17px; height:17px; }
+  a.linkbtn .sub{ font-family:'Tajawal',sans-serif; font-weight:400; font-size:11px; color:var(--muted); display:block; margin-top:2px; }
+
+  .contact{
+    margin-top:26px;
+    border:1px solid var(--gold);
+    border-radius:14px;
+    padding:16px;
+    text-align:center;
+  }
+  .contact .num{
+    font-family:'Poppins',sans-serif; font-weight:600; font-size:20px;
+    color:var(--gold-bright); letter-spacing:1px; direction:ltr;
+  }
+  .contact .lbl{ font-size:12px; color:var(--muted); margin-top:4px; }
+  .contact .btns{ display:flex; gap:10px; margin-top:14px; }
+  .contact .btns a{
+    flex:1; text-decoration:none;
+    font-family:'Cairo',sans-serif; font-weight:700; font-size:13px;
+    padding:10px 0; border-radius:9px;
+  }
+  .btn-call{ background:var(--gold); color:#0a0a0a; }
+  .btn-wa{ background:#1f1f1f; color:var(--ink); border:1px solid var(--gold-dim); }
+
+  .social-row{
+    display:flex; justify-content:center; gap:14px; margin-top:26px;
+  }
+  .social-row a{
+    width:42px; height:42px; border-radius:50%;
+    border:1px solid var(--gold-dim);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--ink); text-decoration:none;
+  }
+  .social-row a svg{ width:18px; height:18px; }
+  .social-row a:hover{ border-color:var(--gold); color:var(--gold); }
+
+  footer{
+    text-align:center; margin-top:30px;
+    font-family:'Poppins',sans-serif; font-size:10px; letter-spacing:4px;
+    text-transform:uppercase; color:var(--muted);
+  }
+  footer b{ color:var(--gold); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="frame-bl"></div><div class="frame-br"></div>
+
+  <div class="eyebrow">Let's Create Together</div>
+  <h1>محمد <span>طلعت</span></h1>
+  <div class="role">CONTENT CREATOR &nbsp;•&nbsp; VIDEO EDITOR &nbsp;•&nbsp; <b>GRAPHIC DESIGNER</b></div>
+
+  <div class="divider">خدماتي</div>
+  <div class="services">
+    <div class="svc"><div class="icon">🎬</div><div class="t">مونتاج الفيديو</div><div class="d">مونتاج احترافي بجودة عالية</div></div>
+    <div class="svc"><div class="icon">✒️</div><div class="t">تصميم جرافيك</div><div class="d">سوشيال ميديا</div></div>
+    <div class="svc"><div class="icon">📷</div><div class="t">التصوير</div><div class="d">منتجات - فاعليات - اعمال دعائية</div></div>
+    <div class="svc"><div class="icon">💡</div><div class="t">صناعة محتوى</div><div class="d">أفكار إبداعية محتوى جذاب</div></div>
+  </div>
+
+  <div class="section-title">أعمالي</div>
+  <div class="linklist">
+    <a class="linkbtn" href="https://drive.google.com/drive/folders/1uuoZn9yt0HUxq4FOhZRuutUH75AVUmBh?usp=drive_link" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l4 8H8l4-8z" fill="#0a0a0a"/><path d="M4 22l4-8h8l4 8H4z" fill="#0a0a0a"/></svg></span>
+      <span>مونتاج فيديوهات عام<span class="sub">نماذج من أعمال المونتاج</span></span>
+    </a>
+    <a class="linkbtn" href="https://drive.google.com/drive/folders/1fk17w1kYEAJfOyPNFIcebd2br82Fqxqs?usp=drive_link" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l4 8H8l4-8z" fill="#0a0a0a"/><path d="M4 22l4-8h8l4 8H4z" fill="#0a0a0a"/></svg></span>
+      <span>مونتاج فيديوهات طبية<span class="sub">نماذج من أعمال المونتاج الطبي</span></span>
+    </a>
+    <a class="linkbtn" href="https://drive.google.com/drive/folders/1guKj5na73zCSqaUWJCi8FvuOD3lWKv0O?usp=drive_link" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l4 8H8l4-8z" fill="#0a0a0a"/><path d="M4 22l4-8h8l4 8H4z" fill="#0a0a0a"/></svg></span>
+      <span>تصوير أماكن ومواقع<span class="sub">نماذج من أعمال التصوير</span></span>
+    </a>
+  </div>
+
+  <div class="contact">
+    <div class="num">010 2201 6002</div>
+    <div class="lbl">للتواصل والاستفسار</div>
+    <div class="btns">
+      <a class="btn-call" href="tel:+201022016002">اتصل الآن</a>
+      <a class="btn-wa" href="https://wa.me/201022016002" target="_blank" rel="noopener">واتساب</a>
+    </div>
+  </div>
+
+  <div class="social-row">
+    <a href="https://www.facebook.com/share/18P6YuTLsQ/" target="_blank" rel="noopener" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.9h2.65l.4-3.08H13.5V8.1c0-.89.25-1.5 1.52-1.5h1.63V3.85A21.9 21.9 0 0 0 14.3 3.7c-2.24 0-3.78 1.37-3.78 3.88v2.44H8v3.08h2.52V21h3z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/motalat2026" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg>
+    </a>
+    <a href="https://www.tiktok.com/@mo_talat0" target="_blank" rel="noopener" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.9 3.8 4.2 4v3c-1.4 0-2.8-.4-4-1.2v6.4c0 3.2-2.5 5.8-5.7 5.8S5.4 18.4 5.4 15.2 7.9 9.4 11 9.4c.3 0 .6 0 .9.1v3.1c-.3-.1-.6-.2-.9-.2-1.5 0-2.7 1.2-2.7 2.7s1.2 2.8 2.7 2.8 2.8-1.3 2.8-2.8V3h3.3z"/></svg>
+    </a>
+  </div>
+
+  <footer><b>CREATE</b> &nbsp;•&nbsp; EDIT &nbsp;•&nbsp; INSPIRE</footer>
+</div>
+</body>
+</html>
